@@ -1,0 +1,29 @@
+﻿name: Deploy Vault + Consul
+
+on:
+  push:
+    branches:
+      - dev
+      - stage
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v3
+
+      - name: Construir imagen
+        run: make build
+
+      - name: Ejecutar despliegue
+        run: |
+          if [[ "${GITHUB_REF##*/}" == "dev" ]]; then
+            make dev
+          elif [[ "${GITHUB_REF##*/}" == "stage" ]]; then
+            make stage
+          elif [[ "${GITHUB_REF##*/}" == "main" ]]; then
+            make prod
+          fi

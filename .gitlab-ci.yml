@@ -1,0 +1,33 @@
+﻿stages:
+  - deploy
+
+deploy_dev:
+  stage: deploy
+  image: docker:latest
+  services:
+    - docker:dind
+  script:
+    - make build
+    - make dev
+
+deploy_stage:
+  stage: deploy
+  image: docker:latest
+  services:
+    - docker:dind
+  script:
+    - make build
+    - make stage
+  only:
+    - stage
+
+deploy_prod:
+  stage: deploy
+  image: docker:latest
+  services:
+    - docker:dind
+  script:
+    - make build
+    - make prod
+  only:
+    - main
